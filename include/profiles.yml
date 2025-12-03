@@ -1,0 +1,28 @@
+analytics:
+  target: airflow
+
+  outputs:
+    airflow:
+      type: bigquery
+      method: service-account
+      keyfile: /usr/local/airflow/include/gcp-dbt-sa.json
+
+      project: able-balm-454718-n8
+      dataset: ryoji_wh_demos
+      location: europe-west1
+
+      threads: 4
+      priority: interactive
+
+    # (Optional) local dev profile using OAuth from your laptop
+    dev:
+      type: bigquery
+      method: oauth
+
+      project: able-balm-454718-n8
+      dataset: ryoji_wh_demos
+      location: europe-west1
+
+      threads: 4
+      priority: interactive
+

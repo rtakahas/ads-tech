@@ -1,0 +1,4 @@
+# requirements.txt
+# Paquetes extra para Airflow (vacío por ahora).
+# Importante: no poner aquí 'apache-airflow' ni 'astro-run-dag'.
+

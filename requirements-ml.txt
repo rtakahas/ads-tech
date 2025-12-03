@@ -1,0 +1,10 @@
+# requirements-ml.txt
+
+torch
+torch-geometric
+pandas
+numpy
+scikit-learn
+google-cloud-bigquery
+pyyaml
+
