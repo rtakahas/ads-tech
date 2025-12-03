@@ -1,0 +1,810 @@
+[0m12:11:11.164960 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105a59590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105ae1050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105ae25d0>]}
+
+
+============================== 12:11:11.168861 | c4981f8a-35ef-4638-852f-62d9422700e6 ==============================
+[0m12:11:11.168861 [info ] [MainThread]: Running with dbt=1.11.0-rc2
+[0m12:11:11.169359 [debug] [MainThread]: running dbt with arguments {'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'use_colors': 'True', 'send_anonymous_usage_stats': 'True', 'printer_width': '80', 'partial_parse': 'True', 'empty': 'None', 'write_json': 'True', 'introspect': 'True', 'log_path': '/Users/ryoji/Documents/Code/Python/ads-tech/logs', 'warn_error': 'None', 'fail_fast': 'False', 'invocation_command': 'dbt debug --profile analytics', 'log_cache_events': 'False', 'version_check': 'True', 'no_print': 'None', 'debug': 'False', 'profiles_dir': '/Users/ryoji/Documents/Code/Python/ads-tech', 'static_parser': 'True', 'quiet': 'False', 'log_format': 'default', 'target_path': 'None'}
+[0m12:11:11.181116 [info ] [MainThread]: dbt version: 1.11.0-rc2
+[0m12:11:11.181435 [info ] [MainThread]: python version: 3.11.14
+[0m12:11:11.181676 [info ] [MainThread]: python path: /opt/miniconda3/envs/.env_py_11/bin/python3.11
+[0m12:11:11.181890 [info ] [MainThread]: os info: macOS-26.1-arm64-arm-64bit
+[0m12:11:42.811164 [info ] [MainThread]: Using profiles dir at /Users/ryoji/Documents/Code/Python/ads-tech
+[0m12:11:42.811786 [info ] [MainThread]: Using profiles.yml file at /Users/ryoji/Documents/Code/Python/ads-tech/profiles.yml
+[0m12:11:42.812062 [info ] [MainThread]: Using dbt_project.yml file at /Users/ryoji/Documents/Code/Python/ads-tech/dbt_project.yml
+[0m12:11:42.812278 [info ] [MainThread]: adapter type: bigquery
+[0m12:11:42.812479 [info ] [MainThread]: adapter version: 1.10.3
+[0m12:11:42.907004 [info ] [MainThread]: Configuration:
+[0m12:11:42.907471 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m12:11:42.907694 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m12:11:42.907896 [info ] [MainThread]: Required dependencies:
+[0m12:11:42.908211 [debug] [MainThread]: Executing "git --help"
+[0m12:11:42.955993 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m12:11:42.956807 [debug] [MainThread]: STDERR: "b''"
+[0m12:11:42.957097 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m12:11:42.957343 [info ] [MainThread]: Connection:
+[0m12:11:42.957688 [info ] [MainThread]:   method: oauth
+[0m12:11:42.957886 [info ] [MainThread]:   database: able-balm-454718-n8
+[0m12:11:42.958083 [info ] [MainThread]:   execution_project: able-balm-454718-n8
+[0m12:11:42.958272 [info ] [MainThread]:   schema: ryoji_wh_demos
+[0m12:11:42.958457 [info ] [MainThread]:   location: europe-west1
+[0m12:11:42.958641 [info ] [MainThread]:   priority: interactive
+[0m12:11:42.958825 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m12:11:42.959017 [info ] [MainThread]:   impersonate_service_account: None
+[0m12:11:42.959201 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m12:11:42.959391 [info ] [MainThread]:   job_retries: 1
+[0m12:11:42.959573 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m12:11:42.959759 [info ] [MainThread]:   job_execution_timeout_seconds: 300
+[0m12:11:42.959945 [info ] [MainThread]:   timeout_seconds: 300
+[0m12:11:42.960130 [info ] [MainThread]:   client_id: None
+[0m12:11:42.960310 [info ] [MainThread]:   token_uri: None
+[0m12:11:42.960491 [info ] [MainThread]:   compute_region: None
+[0m12:11:42.960672 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m12:11:42.960852 [info ] [MainThread]:   gcs_bucket: None
+[0m12:11:42.961029 [info ] [MainThread]:   dataproc_batch: None
+[0m12:11:42.961498 [info ] [MainThread]: Registered adapter: bigquery=1.10.3
+[0m12:11:43.486844 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m12:11:43.487398 [debug] [MainThread]: On debug: select 1 as id
+[0m12:11:43.487682 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:11:45.697967 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:735bdda8-9f83-487e-8499-8ffcbee8e98a&page=queryresults
+[0m12:11:46.059616 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m12:11:46.060173 [info ] [MainThread]: [32mAll checks passed![0m
+[0m12:11:46.060645 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 34.97151, "process_in_blocks": "0", "process_kernel_time": 2.765958, "process_mem_max_rss": "393641984", "process_out_blocks": "0", "process_user_time": 4.294964}
+[0m12:11:46.061070 [debug] [MainThread]: Command `dbt debug` succeeded at 12:11:46.060973 after 34.97 seconds
+[0m12:11:46.061389 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m12:11:46.061710 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105ac8090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16e5dacd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105a5b650>]}
+[0m12:11:46.062103 [debug] [MainThread]: Flushing usage events
+[0m12:11:46.485160 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:11:56.825853 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b859e50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b858d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b8c9fd0>]}
+
+
+============================== 12:11:56.829282 | 112f4190-4a22-46d0-8a6d-5125c0d1fec1 ==============================
+[0m12:11:56.829282 [info ] [MainThread]: Running with dbt=1.11.0-rc2
+[0m12:11:56.829770 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'target_path': 'None', 'empty': 'False', 'invocation_command': 'dbt run', 'warn_error': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'log_path': '/Users/ryoji/Documents/Code/Python/ads-tech/logs', 'printer_width': '80', 'write_json': 'True', 'debug': 'False', 'profiles_dir': '/Users/ryoji/Documents/Code/Python/ads-tech', 'use_experimental_parser': 'False', 'version_check': 'True', 'fail_fast': 'False', 'cache_selected_only': 'False', 'no_print': 'None', 'log_format': 'default', 'use_colors': 'True', 'indirect_selection': 'eager', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'introspect': 'True'}
+[0m12:11:59.900636 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16ca251d0>]}
+[0m12:11:59.958638 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107328d50>]}
+[0m12:11:59.959117 [info ] [MainThread]: Registered adapter: bigquery=1.10.3
+[0m12:12:00.167992 [debug] [MainThread]: checksum: f420ac8df49db4abf21b04814d8cfdc71f6e486d41e3092ed54ec7aa440e7a3c, vars: {}, profile: , target: , version: 1.11.0rc2
+[0m12:12:00.168751 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m12:12:00.169072 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16cc4ea10>]}
+[0m12:12:01.247457 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.ads_tech.marts
+[0m12:12:01.255462 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16ccc8310>]}
+[0m12:12:01.326357 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/manifest.json
+[0m12:12:01.327930 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/semantic_manifest.json
+[0m12:12:01.344125 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16e6dfe90>]}
+[0m12:12:01.344535 [info ] [MainThread]: Found 4 models, 10 data tests, 1 source, 521 macros
+[0m12:12:01.344794 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16e401850>]}
+[0m12:12:01.346143 [info ] [MainThread]: 
+[0m12:12:01.346406 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m12:12:01.346618 [info ] [MainThread]: 
+[0m12:12:01.346959 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m12:12:01.350052 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_able-balm-454718-n8'
+[0m12:12:01.350349 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:12:02.296439 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_able-balm-454718-n8, now list_able-balm-454718-n8_ryoji_wh_demos)
+[0m12:12:02.297257 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m12:12:02.499275 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16e187490>]}
+[0m12:12:02.500527 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:12:02.505750 [debug] [Thread-1 (]: Began running node model.ads_tech.stg_raw_events
+[0m12:12:02.506476 [info ] [Thread-1 (]: 1 of 4 START sql table model ryoji_wh_demos.stg_raw_events ..................... [RUN]
+[0m12:12:02.507014 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_able-balm-454718-n8_ryoji_wh_demos, now model.ads_tech.stg_raw_events)
+[0m12:12:02.507406 [debug] [Thread-1 (]: Began compiling node model.ads_tech.stg_raw_events
+[0m12:12:02.518405 [debug] [Thread-1 (]: Writing injected SQL for node "model.ads_tech.stg_raw_events"
+[0m12:12:02.519664 [debug] [Thread-1 (]: Began executing node model.ads_tech.stg_raw_events
+[0m12:12:02.552204 [debug] [Thread-1 (]: Writing runtime sql for node "model.ads_tech.stg_raw_events"
+[0m12:12:02.553219 [debug] [Thread-1 (]: On model.ads_tech.stg_raw_events: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "model.ads_tech.stg_raw_events"} */
+
+  
+    
+
+    create or replace table `able-balm-454718-n8`.`ryoji_wh_demos`.`stg_raw_events`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      -- models/staging/stg_raw_events.sql
+--
+-- Staging model on top of dbt.raw_events (BigQuery).
+-- Keep the same grain (one row per raw event),
+-- but cast dates, timestamps, and numeric fields to the correct SQL types.
+
+WITH raw AS (
+    SELECT
+        unique_id,
+        -- 20240701 (integer) → DATE '2024-07-01'
+        PARSE_DATE('%Y%m%d', CAST(event_date AS STRING)) AS event_date,
+        -- Assume event_ts is either STRING or already TIMESTAMP-compatible
+        TIMESTAMP(event_ts) AS event_ts,
+        event_name,
+        user_id,
+        platform,
+        country,
+        continent,
+        sub_continent,
+        key,
+        string_value,
+        int_value,
+        double_value
+    FROM `vivid-layout-453307-p4`.`ryoji_raw_demos`.`raw_events`
+)
+
+SELECT
+    *
+FROM raw
+    );
+  
+[0m12:12:02.553607 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:12:03.104887 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:8ee942c5-1b2c-4ad3-8b97-69111a55bdf9&page=queryresults
+[0m12:12:05.575188 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16fc56c50>]}
+[0m12:12:05.575943 [info ] [Thread-1 (]: 1 of 4 OK created sql table model ryoji_wh_demos.stg_raw_events ................ [[32mCREATE TABLE (176.7k rows, 28.4 MiB processed)[0m in 3.07s]
+[0m12:12:05.576405 [debug] [Thread-1 (]: Finished running node model.ads_tech.stg_raw_events
+[0m12:12:05.577145 [debug] [Thread-3 (]: Began running node model.ads_tech.dim_users
+[0m12:12:05.577447 [debug] [Thread-4 (]: Began running node model.ads_tech.f_events_agg
+[0m12:12:05.577785 [debug] [Thread-2 (]: Began running node model.ads_tech.f_sessions
+[0m12:12:05.578191 [info ] [Thread-3 (]: 2 of 4 START sql table model ryoji_wh_demos.dim_users .......................... [RUN]
+[0m12:12:05.578582 [info ] [Thread-4 (]: 3 of 4 START sql table model ryoji_wh_demos.f_events_agg ....................... [RUN]
+[0m12:12:05.578909 [info ] [Thread-2 (]: 4 of 4 START sql table model ryoji_wh_demos.f_sessions ......................... [RUN]
+[0m12:12:05.579509 [debug] [Thread-3 (]: Acquiring new bigquery connection 'model.ads_tech.dim_users'
+[0m12:12:05.579826 [debug] [Thread-4 (]: Acquiring new bigquery connection 'model.ads_tech.f_events_agg'
+[0m12:12:05.580149 [debug] [Thread-2 (]: Acquiring new bigquery connection 'model.ads_tech.f_sessions'
+[0m12:12:05.580401 [debug] [Thread-3 (]: Began compiling node model.ads_tech.dim_users
+[0m12:12:05.580636 [debug] [Thread-4 (]: Began compiling node model.ads_tech.f_events_agg
+[0m12:12:05.580873 [debug] [Thread-2 (]: Began compiling node model.ads_tech.f_sessions
+[0m12:12:05.583829 [debug] [Thread-3 (]: Writing injected SQL for node "model.ads_tech.dim_users"
+[0m12:12:05.585828 [debug] [Thread-4 (]: Writing injected SQL for node "model.ads_tech.f_events_agg"
+[0m12:12:05.588037 [debug] [Thread-2 (]: Writing injected SQL for node "model.ads_tech.f_sessions"
+[0m12:12:05.588694 [debug] [Thread-2 (]: Began executing node model.ads_tech.f_sessions
+[0m12:12:05.588965 [debug] [Thread-3 (]: Began executing node model.ads_tech.dim_users
+[0m12:12:05.591039 [debug] [Thread-2 (]: Writing runtime sql for node "model.ads_tech.f_sessions"
+[0m12:12:05.591328 [debug] [Thread-4 (]: Began executing node model.ads_tech.f_events_agg
+[0m12:12:05.593327 [debug] [Thread-3 (]: Writing runtime sql for node "model.ads_tech.dim_users"
+[0m12:12:05.595403 [debug] [Thread-4 (]: Writing runtime sql for node "model.ads_tech.f_events_agg"
+[0m12:12:05.596076 [debug] [Thread-2 (]: On model.ads_tech.f_sessions: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "model.ads_tech.f_sessions"} */
+
+  
+    
+
+    create or replace table `able-balm-454718-n8`.`ryoji_wh_demos`.`f_sessions`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      -- models/core/f_sessions.sql
+--
+-- Session-level fact table for BigQuery.
+-- One row per (user_id, session_number), using a 30-minute inactivity rule.
+
+WITH events_with_session_number AS (
+    
+
+    WITH events AS (
+        -- Start from the cleaned staging table.
+        SELECT
+            user_id,
+            event_ts,
+            event_date,
+            event_name,
+            platform,
+            country,
+            continent,
+            sub_continent,
+            unique_id
+        FROM `able-balm-454718-n8`.`ryoji_wh_demos`.`stg_raw_events`
+    ),
+
+    events_with_lag AS (
+        -- For each event, look at the previous event timestamp for the same user.
+        SELECT
+            *,
+            LAG(event_ts) OVER (
+                PARTITION BY user_id
+                ORDER BY event_ts
+            ) AS prev_event_ts
+        FROM events
+    ),
+
+    events_with_flags AS (
+        -- Mark the start of a new session when:
+        --   * prev_event_ts IS NULL (first event for that user), OR
+        --   * the gap to the previous event is > gap_minutes.
+        SELECT
+            *,
+            CASE
+                WHEN prev_event_ts IS NULL
+                  OR TIMESTAMP_DIFF(event_ts, prev_event_ts, MINUTE) > 30
+                THEN 1
+                ELSE 0
+            END AS new_session_flag
+        FROM events_with_lag
+    ),
+
+    events_with_session_number AS (
+        -- Turn new_session_flag into a running session_number per user.
+        SELECT
+            *,
+            SUM(new_session_flag) OVER (
+                PARTITION BY user_id
+                ORDER BY event_ts
+                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+            ) AS session_number
+        FROM events_with_flags
+    )
+
+    SELECT *
+    FROM events_with_session_number
+
+
+)
+
+SELECT
+    -- Surrogate key for the session: hex-encoded MD5 hash
+    TO_HEX(
+      MD5(CONCAT(user_id, '-', CAST(session_number AS STRING)))
+    ) AS session_id,
+    user_id,
+
+    -- Session start / end and duration in seconds.
+    MIN(event_ts) AS session_start_ts,
+    MAX(event_ts) AS session_end_ts,
+    TIMESTAMP_DIFF(MAX(event_ts), MIN(event_ts), SECOND) AS session_duration_seconds,
+
+    -- Simple counts of events inside the session.
+    COUNT(*) AS event_count,
+    COUNTIF(event_name = 'ad_show_attempt') AS ad_show_attempts,
+    COUNTIF(event_name = 'ad_impression')   AS ad_impressions,
+    COUNTIF(event_name = 'level_start')     AS level_start_count,
+    COUNTIF(event_name = 'level_end')       AS level_end_count
+
+FROM events_with_session_number
+GROUP BY
+    user_id,
+    session_number
+    );
+  
+[0m12:12:05.596588 [debug] [Thread-3 (]: On model.ads_tech.dim_users: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "model.ads_tech.dim_users"} */
+
+  
+    
+
+    create or replace table `able-balm-454718-n8`.`ryoji_wh_demos`.`dim_users`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      -- models/core/dim_users.sql
+-- Simple user dimension.
+-- One row per user_id, using the latest
+-- seen attributes (platform, country, etc.).
+
+WITH user_rows AS (
+    SELECT
+        user_id,
+        platform,
+        country,
+        continent,
+        sub_continent,
+        event_ts,
+        ROW_NUMBER() OVER (
+            PARTITION BY user_id
+            ORDER BY event_ts DESC
+        ) AS rn
+    FROM `able-balm-454718-n8`.`ryoji_wh_demos`.`stg_raw_events`
+)
+
+SELECT
+    user_id,
+    platform,
+    country,
+    continent,
+    sub_continent
+FROM user_rows
+WHERE rn = 1
+    );
+  
+[0m12:12:05.596913 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m12:12:05.597212 [debug] [Thread-4 (]: On model.ads_tech.f_events_agg: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "model.ads_tech.f_events_agg"} */
+
+  
+    
+
+    create or replace table `able-balm-454718-n8`.`ryoji_wh_demos`.`f_events_agg`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      -- models/core/f_events_agg.sql
+--
+-- Daily event aggregation fact.
+
+SELECT
+    event_date,
+    user_id,
+    event_name,
+    COUNT(*) AS event_count
+FROM `able-balm-454718-n8`.`ryoji_wh_demos`.`stg_raw_events`
+GROUP BY
+    event_date,
+    user_id,
+    event_name
+    );
+  
+[0m12:12:05.597491 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m12:12:05.598374 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m12:12:06.059197 [debug] [Thread-4 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:6eaa1005-d4c8-4a94-a0cc-8b34e7e3a4d7&page=queryresults
+[0m12:12:06.076482 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:1ac9e2d6-2ded-4c74-bd11-f98c6d9dd812&page=queryresults
+[0m12:12:06.100385 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:cdea7261-4bba-46fe-a4d0-c744bd66184a&page=queryresults
+[0m12:12:07.814165 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16fda2c10>]}
+[0m12:12:07.815558 [info ] [Thread-3 (]: 2 of 4 OK created sql table model ryoji_wh_demos.dim_users ..................... [[32mCREATE TABLE (95.0 rows, 13.9 MiB processed)[0m in 2.23s]
+[0m12:12:07.816530 [debug] [Thread-3 (]: Finished running node model.ads_tech.dim_users
+[0m12:12:07.866536 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16f938290>]}
+[0m12:12:07.867676 [info ] [Thread-4 (]: 3 of 4 OK created sql table model ryoji_wh_demos.f_events_agg .................. [[32mCREATE TABLE (448.0 rows, 8.3 MiB processed)[0m in 2.29s]
+[0m12:12:07.868249 [debug] [Thread-4 (]: Finished running node model.ads_tech.f_events_agg
+[0m12:12:08.114802 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '112f4190-4a22-46d0-8a6d-5125c0d1fec1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16fda4b50>]}
+[0m12:12:08.116201 [info ] [Thread-2 (]: 4 of 4 OK created sql table model ryoji_wh_demos.f_sessions .................... [[32mCREATE TABLE (131.0 rows, 8.3 MiB processed)[0m in 2.53s]
+[0m12:12:08.117220 [debug] [Thread-2 (]: Finished running node model.ads_tech.f_sessions
+[0m12:12:08.119439 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m12:12:08.120305 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:12:08.120663 [debug] [MainThread]: Connection 'model.ads_tech.stg_raw_events' was properly closed.
+[0m12:12:08.121005 [debug] [MainThread]: Connection 'model.ads_tech.dim_users' was properly closed.
+[0m12:12:08.121328 [debug] [MainThread]: Connection 'model.ads_tech.f_events_agg' was properly closed.
+[0m12:12:08.121646 [debug] [MainThread]: Connection 'model.ads_tech.f_sessions' was properly closed.
+[0m12:12:08.122142 [info ] [MainThread]: 
+[0m12:12:08.122595 [info ] [MainThread]: Finished running 4 table models in 0 hours 0 minutes and 6.78 seconds (6.78s).
+[0m12:12:08.123841 [debug] [MainThread]: Command end result
+[0m12:12:08.150973 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/manifest.json
+[0m12:12:08.152669 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/semantic_manifest.json
+[0m12:12:08.157452 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ryoji/Documents/Code/Python/ads-tech/target/run_results.json
+[0m12:12:08.157672 [info ] [MainThread]: 
+[0m12:12:08.157938 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:12:08.158150 [info ] [MainThread]: 
+[0m12:12:08.158379 [info ] [MainThread]: Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=4
+[0m12:12:08.158767 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 11.398419, "process_in_blocks": "0", "process_kernel_time": 1.789281, "process_mem_max_rss": "411844608", "process_out_blocks": "0", "process_user_time": 5.727538}
+[0m12:12:08.159111 [debug] [MainThread]: Command `dbt run` succeeded at 12:12:08.159050 after 11.40 seconds
+[0m12:12:08.159393 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b5dddd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b851450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a758250>]}
+[0m12:12:08.159641 [debug] [MainThread]: Flushing usage events
+[0m12:12:08.553374 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:12:23.694227 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105295f10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107e22510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107e20990>]}
+
+
+============================== 12:12:23.697809 | 27e4f30d-8322-4811-b558-dca360880ccc ==============================
+[0m12:12:23.697809 [info ] [MainThread]: Running with dbt=1.11.0-rc2
+[0m12:12:23.698308 [debug] [MainThread]: running dbt with arguments {'warn_error': 'None', 'partial_parse': 'True', 'introspect': 'True', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'target_path': 'None', 'cache_selected_only': 'False', 'write_json': 'True', 'debug': 'False', 'log_cache_events': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'empty': 'None', 'log_path': '/Users/ryoji/Documents/Code/Python/ads-tech/logs', 'printer_width': '80', 'version_check': 'True', 'quiet': 'False', 'log_format': 'default', 'use_colors': 'True', 'profiles_dir': '/Users/ryoji/Documents/Code/Python/ads-tech', 'indirect_selection': 'eager', 'static_parser': 'True', 'invocation_command': 'dbt test'}
+[0m12:12:26.971548 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '27e4f30d-8322-4811-b558-dca360880ccc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107de76d0>]}
+[0m12:12:27.039903 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '27e4f30d-8322-4811-b558-dca360880ccc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1052e5150>]}
+[0m12:12:27.040684 [info ] [MainThread]: Registered adapter: bigquery=1.10.3
+[0m12:12:27.286542 [debug] [MainThread]: checksum: f420ac8df49db4abf21b04814d8cfdc71f6e486d41e3092ed54ec7aa440e7a3c, vars: {}, profile: , target: , version: 1.11.0rc2
+[0m12:12:27.398021 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m12:12:27.398439 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m12:12:27.398667 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m12:12:27.403190 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.ads_tech.marts
+[0m12:12:27.436484 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '27e4f30d-8322-4811-b558-dca360880ccc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16d05bc50>]}
+[0m12:12:27.509786 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/manifest.json
+[0m12:12:27.511649 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/semantic_manifest.json
+[0m12:12:27.534196 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '27e4f30d-8322-4811-b558-dca360880ccc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x17b39be10>]}
+[0m12:12:27.534608 [info ] [MainThread]: Found 4 models, 10 data tests, 1 source, 521 macros
+[0m12:12:27.534856 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '27e4f30d-8322-4811-b558-dca360880ccc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16cf1df50>]}
+[0m12:12:27.536447 [info ] [MainThread]: 
+[0m12:12:27.536687 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m12:12:27.536884 [info ] [MainThread]: 
+[0m12:12:27.537274 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m12:12:27.540483 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_able-balm-454718-n8_ryoji_wh_demos'
+[0m12:12:27.540777 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:12:28.477104 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '27e4f30d-8322-4811-b558-dca360880ccc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x16cedf090>]}
+[0m12:12:28.478003 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:12:28.482193 [debug] [Thread-1 (]: Began running node test.ads_tech.not_null_dim_users_user_id.e754bb5812
+[0m12:12:28.482585 [debug] [Thread-2 (]: Began running node test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622
+[0m12:12:28.483303 [debug] [Thread-3 (]: Began running node test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8
+[0m12:12:28.483763 [debug] [Thread-4 (]: Began running node test.ads_tech.not_null_f_sessions_session_id.f893b20868
+[0m12:12:28.482998 [info ] [Thread-1 (]: 1 of 10 START test not_null_dim_users_user_id .................................. [RUN]
+[0m12:12:28.484144 [info ] [Thread-2 (]: 2 of 10 START test not_null_f_events_agg_event_date ............................ [RUN]
+[0m12:12:28.484485 [info ] [Thread-3 (]: 3 of 10 START test not_null_f_events_agg_user_id ............................... [RUN]
+[0m12:12:28.484782 [info ] [Thread-4 (]: 4 of 10 START test not_null_f_sessions_session_id .............................. [RUN]
+[0m12:12:28.485151 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_able-balm-454718-n8_ryoji_wh_demos, now test.ads_tech.not_null_dim_users_user_id.e754bb5812)
+[0m12:12:28.485499 [debug] [Thread-2 (]: Acquiring new bigquery connection 'test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622'
+[0m12:12:28.485837 [debug] [Thread-3 (]: Acquiring new bigquery connection 'test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8'
+[0m12:12:28.486159 [debug] [Thread-4 (]: Acquiring new bigquery connection 'test.ads_tech.not_null_f_sessions_session_id.f893b20868'
+[0m12:12:28.486427 [debug] [Thread-1 (]: Began compiling node test.ads_tech.not_null_dim_users_user_id.e754bb5812
+[0m12:12:28.486657 [debug] [Thread-2 (]: Began compiling node test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622
+[0m12:12:28.486887 [debug] [Thread-3 (]: Began compiling node test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8
+[0m12:12:28.487114 [debug] [Thread-4 (]: Began compiling node test.ads_tech.not_null_f_sessions_session_id.f893b20868
+[0m12:12:28.508609 [debug] [Thread-1 (]: Writing injected SQL for node "test.ads_tech.not_null_dim_users_user_id.e754bb5812"
+[0m12:12:28.509524 [debug] [Thread-2 (]: Writing injected SQL for node "test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622"
+[0m12:12:28.512446 [debug] [Thread-3 (]: Writing injected SQL for node "test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8"
+[0m12:12:28.515133 [debug] [Thread-4 (]: Writing injected SQL for node "test.ads_tech.not_null_f_sessions_session_id.f893b20868"
+[0m12:12:28.515908 [debug] [Thread-3 (]: Began executing node test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8
+[0m12:12:28.516185 [debug] [Thread-2 (]: Began executing node test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622
+[0m12:12:28.516417 [debug] [Thread-4 (]: Began executing node test.ads_tech.not_null_f_sessions_session_id.f893b20868
+[0m12:12:28.516663 [debug] [Thread-1 (]: Began executing node test.ads_tech.not_null_dim_users_user_id.e754bb5812
+[0m12:12:28.533240 [debug] [Thread-3 (]: Writing runtime sql for node "test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8"
+[0m12:12:28.535078 [debug] [Thread-2 (]: Writing runtime sql for node "test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622"
+[0m12:12:28.536783 [debug] [Thread-4 (]: Writing runtime sql for node "test.ads_tech.not_null_f_sessions_session_id.f893b20868"
+[0m12:12:28.538448 [debug] [Thread-1 (]: Writing runtime sql for node "test.ads_tech.not_null_dim_users_user_id.e754bb5812"
+[0m12:12:28.539189 [debug] [Thread-3 (]: On test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select user_id
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`f_events_agg`
+where user_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:28.539533 [debug] [Thread-2 (]: On test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select event_date
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`f_events_agg`
+where event_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:28.540010 [debug] [Thread-4 (]: On test.ads_tech.not_null_f_sessions_session_id.f893b20868: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_f_sessions_session_id.f893b20868"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select session_id
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`f_sessions`
+where session_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:28.540279 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m12:12:28.540520 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m12:12:28.540800 [debug] [Thread-1 (]: On test.ads_tech.not_null_dim_users_user_id.e754bb5812: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_dim_users_user_id.e754bb5812"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select user_id
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`dim_users`
+where user_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:28.541087 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m12:12:28.543008 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:12:28.882899 [debug] [Thread-4 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:115f8fd6-171c-46cb-b52f-79704496fae7&page=queryresults
+[0m12:12:28.884173 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:fdbbe812-6897-4487-944f-9c204060cf5f&page=queryresults
+[0m12:12:28.899004 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:b05aceaf-5184-4e26-bcf8-9082d6d74c2f&page=queryresults
+[0m12:12:29.012406 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:b7dc3c7b-f5f1-43c3-87db-b11a32d3e271&page=queryresults
+[0m12:12:29.286172 [info ] [Thread-4 (]: 4 of 10 PASS not_null_f_sessions_session_id .................................... [[32mPASS[0m in 0.80s]
+[0m12:12:29.290181 [info ] [Thread-2 (]: 2 of 10 PASS not_null_f_events_agg_event_date .................................. [[32mPASS[0m in 0.80s]
+[0m12:12:29.292003 [info ] [Thread-3 (]: 3 of 10 PASS not_null_f_events_agg_user_id ..................................... [[32mPASS[0m in 0.81s]
+[0m12:12:29.292967 [debug] [Thread-4 (]: Finished running node test.ads_tech.not_null_f_sessions_session_id.f893b20868
+[0m12:12:29.293643 [debug] [Thread-2 (]: Finished running node test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622
+[0m12:12:29.294223 [debug] [Thread-3 (]: Finished running node test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8
+[0m12:12:29.294714 [debug] [Thread-4 (]: Began running node test.ads_tech.not_null_f_sessions_user_id.9d424a7738
+[0m12:12:29.295285 [debug] [Thread-2 (]: Began running node test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126
+[0m12:12:29.295697 [debug] [Thread-3 (]: Began running node test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f
+[0m12:12:29.296092 [info ] [Thread-4 (]: 5 of 10 START test not_null_f_sessions_user_id ................................. [RUN]
+[0m12:12:29.296460 [info ] [Thread-2 (]: 6 of 10 START test not_null_stg_raw_events_event_ts ............................ [RUN]
+[0m12:12:29.296808 [info ] [Thread-3 (]: 7 of 10 START test not_null_stg_raw_events_unique_id ........................... [RUN]
+[0m12:12:29.297224 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.ads_tech.not_null_f_sessions_session_id.f893b20868, now test.ads_tech.not_null_f_sessions_user_id.9d424a7738)
+[0m12:12:29.297605 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.ads_tech.not_null_f_events_agg_event_date.43ea1fd622, now test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126)
+[0m12:12:29.298011 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.ads_tech.not_null_f_events_agg_user_id.bc7a1565b8, now test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f)
+[0m12:12:29.298348 [debug] [Thread-4 (]: Began compiling node test.ads_tech.not_null_f_sessions_user_id.9d424a7738
+[0m12:12:29.298659 [debug] [Thread-2 (]: Began compiling node test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126
+[0m12:12:29.299116 [debug] [Thread-3 (]: Began compiling node test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f
+[0m12:12:29.304249 [debug] [Thread-4 (]: Writing injected SQL for node "test.ads_tech.not_null_f_sessions_user_id.9d424a7738"
+[0m12:12:29.307882 [debug] [Thread-2 (]: Writing injected SQL for node "test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126"
+[0m12:12:29.311438 [debug] [Thread-3 (]: Writing injected SQL for node "test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f"
+[0m12:12:29.313804 [info ] [Thread-1 (]: 1 of 10 PASS not_null_dim_users_user_id ........................................ [[32mPASS[0m in 0.83s]
+[0m12:12:29.314622 [debug] [Thread-1 (]: Finished running node test.ads_tech.not_null_dim_users_user_id.e754bb5812
+[0m12:12:29.314895 [debug] [Thread-4 (]: Began executing node test.ads_tech.not_null_f_sessions_user_id.9d424a7738
+[0m12:12:29.315237 [debug] [Thread-1 (]: Began running node test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214
+[0m12:12:29.315555 [debug] [Thread-3 (]: Began executing node test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f
+[0m12:12:29.318251 [debug] [Thread-4 (]: Writing runtime sql for node "test.ads_tech.not_null_f_sessions_user_id.9d424a7738"
+[0m12:12:29.318567 [debug] [Thread-2 (]: Began executing node test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126
+[0m12:12:29.318913 [info ] [Thread-1 (]: 8 of 10 START test not_null_stg_raw_events_user_id ............................. [RUN]
+[0m12:12:29.321040 [debug] [Thread-3 (]: Writing runtime sql for node "test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f"
+[0m12:12:29.323062 [debug] [Thread-2 (]: Writing runtime sql for node "test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126"
+[0m12:12:29.323530 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.ads_tech.not_null_dim_users_user_id.e754bb5812, now test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214)
+[0m12:12:29.324053 [debug] [Thread-4 (]: On test.ads_tech.not_null_f_sessions_user_id.9d424a7738: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_f_sessions_user_id.9d424a7738"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select user_id
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`f_sessions`
+where user_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:29.324529 [debug] [Thread-1 (]: Began compiling node test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214
+[0m12:12:29.325186 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m12:12:29.325555 [debug] [Thread-2 (]: On test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select event_ts
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`stg_raw_events`
+where event_ts is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:29.328712 [debug] [Thread-1 (]: Writing injected SQL for node "test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214"
+[0m12:12:29.329020 [debug] [Thread-3 (]: On test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select unique_id
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`stg_raw_events`
+where unique_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:29.330243 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m12:12:29.330693 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m12:12:29.332859 [debug] [Thread-1 (]: Began executing node test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214
+[0m12:12:29.334839 [debug] [Thread-1 (]: Writing runtime sql for node "test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214"
+[0m12:12:29.335330 [debug] [Thread-1 (]: On test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select user_id
+from `able-balm-454718-n8`.`ryoji_wh_demos`.`stg_raw_events`
+where user_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:29.335726 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:12:30.035782 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:dc4993dd-a2df-4393-9958-299049343993&page=queryresults
+[0m12:12:30.036628 [debug] [Thread-4 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:c66058b1-6878-4f2b-b62e-51287c761aaf&page=queryresults
+[0m12:12:30.053256 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:e19123d6-b793-4b3b-bd28-46bb2ca919cd&page=queryresults
+[0m12:12:30.057494 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:ab46fc22-33fd-4b0d-a1e4-67bce84ff3a9&page=queryresults
+[0m12:12:30.317279 [info ] [Thread-3 (]: 7 of 10 PASS not_null_stg_raw_events_unique_id ................................. [[32mPASS[0m in 1.02s]
+[0m12:12:30.320633 [debug] [Thread-3 (]: Finished running node test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f
+[0m12:12:30.325541 [debug] [Thread-3 (]: Began running node test.ads_tech.unique_dim_users_user_id.bcdc17b9f9
+[0m12:12:30.324563 [info ] [Thread-1 (]: 8 of 10 PASS not_null_stg_raw_events_user_id ................................... [[32mPASS[0m in 1.00s]
+[0m12:12:30.326851 [info ] [Thread-3 (]: 9 of 10 START test unique_dim_users_user_id .................................... [RUN]
+[0m12:12:30.329539 [debug] [Thread-1 (]: Finished running node test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214
+[0m12:12:30.330562 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.ads_tech.not_null_stg_raw_events_unique_id.4db84f2b4f, now test.ads_tech.unique_dim_users_user_id.bcdc17b9f9)
+[0m12:12:30.331579 [debug] [Thread-1 (]: Began running node test.ads_tech.unique_f_sessions_session_id.bf828e20dc
+[0m12:12:30.337422 [debug] [Thread-3 (]: Began compiling node test.ads_tech.unique_dim_users_user_id.bcdc17b9f9
+[0m12:12:30.337027 [info ] [Thread-4 (]: 5 of 10 PASS not_null_f_sessions_user_id ....................................... [[32mPASS[0m in 1.04s]
+[0m12:12:30.338116 [info ] [Thread-1 (]: 10 of 10 START test unique_f_sessions_session_id ............................... [RUN]
+[0m12:12:30.348920 [debug] [Thread-3 (]: Writing injected SQL for node "test.ads_tech.unique_dim_users_user_id.bcdc17b9f9"
+[0m12:12:30.350124 [debug] [Thread-4 (]: Finished running node test.ads_tech.not_null_f_sessions_user_id.9d424a7738
+[0m12:12:30.351220 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.ads_tech.not_null_stg_raw_events_user_id.f7e4d46214, now test.ads_tech.unique_f_sessions_session_id.bf828e20dc)
+[0m12:12:30.352455 [info ] [Thread-2 (]: 6 of 10 PASS not_null_stg_raw_events_event_ts .................................. [[32mPASS[0m in 1.05s]
+[0m12:12:30.353130 [debug] [Thread-1 (]: Began compiling node test.ads_tech.unique_f_sessions_session_id.bf828e20dc
+[0m12:12:30.353588 [debug] [Thread-2 (]: Finished running node test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126
+[0m12:12:30.357039 [debug] [Thread-1 (]: Writing injected SQL for node "test.ads_tech.unique_f_sessions_session_id.bf828e20dc"
+[0m12:12:30.357511 [debug] [Thread-3 (]: Began executing node test.ads_tech.unique_dim_users_user_id.bcdc17b9f9
+[0m12:12:30.359757 [debug] [Thread-3 (]: Writing runtime sql for node "test.ads_tech.unique_dim_users_user_id.bcdc17b9f9"
+[0m12:12:30.360117 [debug] [Thread-1 (]: Began executing node test.ads_tech.unique_f_sessions_session_id.bf828e20dc
+[0m12:12:30.361865 [debug] [Thread-1 (]: Writing runtime sql for node "test.ads_tech.unique_f_sessions_session_id.bf828e20dc"
+[0m12:12:30.362223 [debug] [Thread-3 (]: On test.ads_tech.unique_dim_users_user_id.bcdc17b9f9: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.unique_dim_users_user_id.bcdc17b9f9"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with dbt_test__target as (
+
+  select user_id as unique_field
+  from `able-balm-454718-n8`.`ryoji_wh_demos`.`dim_users`
+  where user_id is not null
+
+)
+
+select
+    unique_field,
+    count(*) as n_records
+
+from dbt_test__target
+group by unique_field
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:30.362540 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m12:12:30.363382 [debug] [Thread-1 (]: On test.ads_tech.unique_f_sessions_session_id.bf828e20dc: /* {"app": "dbt", "dbt_version": "1.11.0rc2", "profile_name": "analytics", "target_name": "dev", "node_id": "test.ads_tech.unique_f_sessions_session_id.bf828e20dc"} */
+
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with dbt_test__target as (
+
+  select session_id as unique_field
+  from `able-balm-454718-n8`.`ryoji_wh_demos`.`f_sessions`
+  where session_id is not null
+
+)
+
+select
+    unique_field,
+    count(*) as n_records
+
+from dbt_test__target
+group by unique_field
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m12:12:30.363774 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m12:12:30.637504 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:a0750569-3fc2-4489-807f-99ed89213952&page=queryresults
+[0m12:12:30.722206 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=able-balm-454718-n8&j=bq:europe-west1:9fcbf9d3-2860-4b9b-a547-68c23ee5845b&page=queryresults
+[0m12:12:30.930048 [info ] [Thread-3 (]: 9 of 10 PASS unique_dim_users_user_id .......................................... [[32mPASS[0m in 0.60s]
+[0m12:12:30.931905 [debug] [Thread-3 (]: Finished running node test.ads_tech.unique_dim_users_user_id.bcdc17b9f9
+[0m12:12:31.029718 [info ] [Thread-1 (]: 10 of 10 PASS unique_f_sessions_session_id ..................................... [[32mPASS[0m in 0.68s]
+[0m12:12:31.030904 [debug] [Thread-1 (]: Finished running node test.ads_tech.unique_f_sessions_session_id.bf828e20dc
+[0m12:12:31.032894 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m12:12:31.034147 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:12:31.034861 [debug] [MainThread]: Connection 'test.ads_tech.unique_f_sessions_session_id.bf828e20dc' was properly closed.
+[0m12:12:31.035361 [debug] [MainThread]: Connection 'test.ads_tech.not_null_stg_raw_events_event_ts.a77ab44126' was properly closed.
+[0m12:12:31.035765 [debug] [MainThread]: Connection 'test.ads_tech.unique_dim_users_user_id.bcdc17b9f9' was properly closed.
+[0m12:12:31.036021 [debug] [MainThread]: Connection 'test.ads_tech.not_null_f_sessions_user_id.9d424a7738' was properly closed.
+[0m12:12:31.036377 [info ] [MainThread]: 
+[0m12:12:31.036852 [info ] [MainThread]: Finished running 10 data tests in 0 hours 0 minutes and 3.50 seconds (3.50s).
+[0m12:12:31.040011 [debug] [MainThread]: Command end result
+[0m12:12:31.070522 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/manifest.json
+[0m12:12:31.072897 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ryoji/Documents/Code/Python/ads-tech/target/semantic_manifest.json
+[0m12:12:31.079964 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ryoji/Documents/Code/Python/ads-tech/target/run_results.json
+[0m12:12:31.080308 [info ] [MainThread]: 
+[0m12:12:31.080744 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:12:31.080986 [info ] [MainThread]: 
+[0m12:12:31.081625 [info ] [MainThread]: Done. PASS=10 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=10
+[0m12:12:31.082917 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 7.4552064, "process_in_blocks": "0", "process_kernel_time": 1.776286, "process_mem_max_rss": "395755520", "process_out_blocks": "0", "process_user_time": 5.110613}
+[0m12:12:31.084140 [debug] [MainThread]: Command `dbt test` succeeded at 12:12:31.083853 after 7.46 seconds
+[0m12:12:31.084919 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107e20090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107da9390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107e632d0>]}
+[0m12:12:31.085498 [debug] [MainThread]: Flushing usage events
+[0m12:12:31.461191 [debug] [MainThread]: An error was encountered while trying to flush usage events

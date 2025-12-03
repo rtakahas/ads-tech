@@ -1,0 +1,14 @@
+analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth              # << use OAuth login instead of service-account
+      project: able-balm-454718-n8
+      dataset: ryoji_wh_demos    # this dataset must already exist
+      location: europe-west1     # or EU, must match the dataset
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive
+      retries: 1
+

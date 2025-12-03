@@ -1,0 +1,79 @@
+# models/core/core_schema.yml
+#
+# Core models built on top of stg_raw_events.
+#
+#   - dim_users:    one row per user_id with latest platform and geo info.
+#   - f_sessions:   one row per (user, session) using a 30-minute inactivity rule.
+#   - f_events_agg: one row per (event_date, user_id, event_name).
+
+version: 2
+
+models:
+  - name: dim_users
+    description: >
+      User dimension. One row per user_id, taking the latest seen platform
+      and location attributes from the event stream.
+    columns:
+      - name: user_id
+        description: "Primary key for dim_users."
+        tests:
+          - not_null
+          - unique
+      - name: platform
+        description: "Latest platform seen for this user (e.g. IOS, ANDROID)."
+      - name: country
+        description: "Latest country seen for this user."
+      - name: continent
+        description: "Latest continent seen for this user."
+      - name: sub_continent
+        description: "Latest sub-continent seen for this user."
+
+  - name: f_sessions
+    description: >
+      Session-level fact table. Sessions are defined per user_id using a 30-minute
+      inactivity rule between events. Contains basic session metrics.
+    columns:
+      - name: session_id
+        description: "Surrogate key for the session (md5 of user_id and session_number)."
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: "Foreign key to dim_users.user_id."
+        tests:
+          - not_null
+      - name: session_start_ts
+        description: "Timestamp of the first event in the session."
+      - name: session_end_ts
+        description: "Timestamp of the last event in the session."
+      - name: session_duration_seconds
+        description: "Session duration in seconds (end - start)."
+      - name: event_count
+        description: "Number of events in the session."
+      - name: ad_show_attempts
+        description: "How many ad_show_attempt events occurred in the session."
+      - name: ad_impressions
+        description: "How many ad_impression events occurred in the session."
+      - name: level_start_count
+        description: "How many level_start events occurred in the session."
+      - name: level_end_count
+        description: "How many level_end events occurred in the session."
+
+  - name: f_events_agg
+    description: >
+      Daily event counts per user and event_name. Useful for simple reporting and
+      as input to downstream models.
+    columns:
+      - name: event_date
+        description: "Date of the events."
+        tests:
+          - not_null
+      - name: user_id
+        description: "User id for the aggregated events."
+        tests:
+          - not_null
+      - name: event_name
+        description: "Event name used for aggregation."
+      - name: event_count
+        description: "Number of events for this (event_date, user_id, event_name)."
+

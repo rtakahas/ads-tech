@@ -1,0 +1,39 @@
+# models/staging/staging_schema.yml
+version: 2
+
+sources:
+  - name: dbt
+    description: "Raw events coming from BigQuery sandbox."
+    database: vivid-layout-453307-p4      # BigQuery project of the RAW table
+    schema: ryoji_raw_demos               # BigQuery dataset for RAW
+    tables:
+      - name: raw_events
+        description: "Raw events table from the Tetris-like game."
+
+models:
+  - name: stg_raw_events
+    description: >
+      Staging model on top of dbt.raw_events. Light type casting on event_date
+      and event_ts, but same row-level grain as the raw table.
+    columns:
+      - name: unique_id
+        description: "Identifier of an activity. Same unique_id can appear multiple times with different keys."
+        tests:
+          - not_null
+
+      - name: event_ts
+        description: "Event timestamp (TIMESTAMP)."
+        tests:
+          - not_null
+
+      - name: event_date
+        description: "Event date (DATE) parsed from integer YYYYMMDD."
+
+      - name: user_id
+        description: "Anonymous user identifier."
+        tests:
+          - not_null
+
+      - name: event_name
+        description: "Type of event: ad_impression, ad_show_attempt, app_open, level_start, level_end, etc."
+
