@@ -1,236 +1,217 @@
 # include/gnn_ads/train_gnn.py
 
+import json
 import os
-from typing import Dict, Tuple
+import pickle
+from typing import Dict, Any
 
+import numpy as np
 import torch
-from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+from tqdm.auto import tqdm  # progress bar
 
-from .config import GNN_CONFIG
-from .feature_extraction import (
-    fetch_sessions,
-    fetch_users,
-    fetch_ad_impressions,
-    build_player_features,
-    build_creative_features,
-    build_level_features,
-    build_edge_table,
-)
+from .config import MODEL_DIR_GNN, GNN_HPARAM_GRID
+from .feature_extraction import load_player_creative_edge_frames
 from .graph_dataset import build_hetero_graph
-from .models import AdsHeteroGNN
-
-# Where to store model artefacts (can override via env var)
-DEFAULT_MODEL_DIR = os.getenv("GNN_MODEL_DIR", "/opt/airflow/models/gnn_ads")
-MODEL_FILE_NAME = "ads_gnn.pt"
+from .models import GNNRecommender
 
 
-def _encode_id_column(df, col_name: str) -> Tuple[object, Dict[str, int]]:
-    """
-    Map a categorical ID column to consecutive integers [0..N-1].
-
-    df[col_name]     : original string IDs (e.g. player_id, creative_id)
-    df[col_name_idx] : new integer IDs
-
-    Returns:
-        df, mapping (dict: original_id -> idx)
-    """
-    unique_vals = df[col_name].dropna().unique()
-    mapping = {v: i for i, v in enumerate(unique_vals)}
-    df[col_name + "_idx"] = df[col_name].map(mapping)
-    return df, mapping
-
-
-def prepare_graph():
-    """
-    Fetch data from BigQuery, build features & edges, and construct a hetero graph.
-
-    Expects feature_extraction module to provide:
-      - build_player_features(sessions_df, users_df) -> df with player_id + feat_*
-      - build_creative_features(ad_df) -> df with creative_id + feat_*
-      - build_level_features(ad_df) -> df with level_id + feat_*  (optional)
-      - build_edge_table(ad_df, sessions_df) -> df with
-            player_id, creative_id, label, [feat_edge_*]
-    """
-    sessions_df = fetch_sessions()
-    users_df = fetch_users()
-    ad_df = fetch_ad_impressions()
-
-    # Node features
-    player_df = build_player_features(sessions_df, users_df)
-    creative_df = build_creative_features(ad_df)
-
-    try:
-        level_df = build_level_features(ad_df)
-    except NotImplementedError:
-        level_df = None
-
-    # Edge table: one row per ad impression with a numeric label
-    edge_df = build_edge_table(ad_df, sessions_df)
-
-    # Encode IDs -> integer indices
-    player_df, player_id_map = _encode_id_column(player_df, "player_id")
-    creative_df, creative_id_map = _encode_id_column(creative_df, "creative_id")
-
-    edge_df["player_id_idx"] = edge_df["player_id"].map(player_id_map)
-    edge_df["creative_id_idx"] = edge_df["creative_id"].map(creative_id_map)
-
-    # Drop edges where mapping failed (e.g. unseen IDs) or label missing
-    edge_df = edge_df.dropna(subset=["player_id_idx", "creative_id_idx", "label"])
-    edge_df["player_id_idx"] = edge_df["player_id_idx"].astype(int)
-    edge_df["creative_id_idx"] = edge_df["creative_id_idx"].astype(int)
-
-    # Build hetero graph
-    data = build_hetero_graph(player_df, creative_df, level_df, edge_df)
-
-    # Metadata we may want later for serving
-    metadata = {
-        "player_id_map": player_id_map,
-        "creative_id_map": creative_id_map,
-        # level_id_map would go here if you use levels
-    }
-
-    return data, metadata
-
-
-def _add_edge_splits(
+def _train_single(
     data,
-    train_size: float = 0.6,
-    val_size: float = 0.2,
-    random_state: int = 42,
+    metadata: Dict[str, Any],
+    hidden_dim: int,
+    num_layers: int,
+    lr: float,
+    weight_decay: float,
+    max_epochs: int = 50,
+    device: str | None = None,
 ):
     """
-    Create train/val/test splits on the ('player', 'viewed', 'creative') edges.
-    Adds:
-        .train_idx, .val_idx, .test_idx
-    on data['player', 'viewed', 'creative'].
+    Train a single GNN model with given hyperparameters.
+    Uses tqdm to show epoch progress and prints validation metrics.
     """
-    pc_edge = data["player", "viewed", "creative"]
-    num_edges = pc_edge.y.shape[0]
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"[GNN] Using device: {device}")
 
-    all_idx = torch.arange(num_edges).numpy()
-    # First split: train vs remaining
-    train_idx, temp_idx = train_test_split(
-        all_idx,
-        test_size=(1.0 - train_size),
-        random_state=random_state,
-        shuffle=True,
-    )
-
-    # Remaining portion is val + test
-    remaining = 1.0 - train_size
-    # Fraction of remaining that should become test
-    test_total = 1.0 - train_size - val_size
-    test_rel = test_total / remaining if remaining > 0 else 0.5
-
-    val_idx, test_idx = train_test_split(
-        temp_idx,
-        test_size=test_rel,
-        random_state=random_state,
-        shuffle=True,
-    )
-
-    pc_edge.train_idx = torch.tensor(train_idx, dtype=torch.long)
-    pc_edge.val_idx = torch.tensor(val_idx, dtype=torch.long)
-    pc_edge.test_idx = torch.tensor(test_idx, dtype=torch.long)
-
-    return data
-
-
-def train_and_save_model(model_dir: str | None = None) -> str:
-    """
-    Main training entrypoint. Can be called from Airflow.
-
-    Args:
-        model_dir: directory to save the checkpoint into. If None, use DEFAULT_MODEL_DIR.
-
-    Returns:
-        Full path to the saved model file.
-    """
-    if model_dir is None:
-        model_dir = DEFAULT_MODEL_DIR
-    os.makedirs(model_dir, exist_ok=True)
-
-    print("[GNN] Preparing graph from BigQuery...")
-    data, metadata = prepare_graph()
-    data = _add_edge_splits(data)
-
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data = data.to(device)
 
-    # Infer feature sizes per node type
     in_channels_dict = {
         "player": data["player"].x.shape[1],
         "creative": data["creative"].x.shape[1],
     }
-    if "level" in data.node_types:
-        in_channels_dict["level"] = data["level"].x.shape[1]
+    edge_feat_dim = data["player", "viewed", "creative"].edge_attr.shape[1]
 
-    print(f"[GNN] Node feature sizes: {in_channels_dict}")
+    print("[GNN] in_channels_dict:", in_channels_dict)
+    print("[GNN] edge_feat_dim:", edge_feat_dim)
 
-    model = AdsHeteroGNN(
+    model = GNNRecommender(
         in_channels_dict=in_channels_dict,
-        hidden_dim=GNN_CONFIG["hidden_dim"],
-        out_dim=1,
+        edge_feat_dim=edge_feat_dim,
+        hidden_dim=hidden_dim,
+        num_layers=num_layers,
     ).to(device)
 
-    optimizer = torch.optim.Adam(model.parameters(), lr=GNN_CONFIG["lr"])
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     loss_fn = torch.nn.MSELoss()
 
-    pc_edge = data["player", "viewed", "creative"]
-    edge_index = pc_edge.edge_index
-    y = pc_edge.y.to(device)
-    train_idx = pc_edge.train_idx.to(device)
-    val_idx = pc_edge.val_idx.to(device)
+    edge_index = data["player", "viewed", "creative"].edge_index
+    edge_attr = data["player", "viewed", "creative"].edge_attr
+    y = data["player", "viewed", "creative"].y
 
-    print("[GNN] Starting training loop...")
-    for epoch in range(GNN_CONFIG["epochs"]):
+    train_idx = metadata["train_idx"]
+    val_idx = metadata["val_idx"]
+
+    print(f"[GNN] num_edges={edge_index.shape[1]}  train={len(train_idx)}  val={len(val_idx)}")
+
+    train_idx_t = torch.tensor(train_idx, dtype=torch.long, device=device)
+    val_idx_t = torch.tensor(val_idx, dtype=torch.long, device=device)
+
+    best_val_rmse = float("inf")
+    best_state = None
+
+    # tqdm progress bar over epochs
+    for epoch in tqdm(range(1, max_epochs + 1), desc="Training GNN epochs"):
         model.train()
         optimizer.zero_grad()
 
-        # Forward pass on full graph
-        x_dict = {k: v.to(device) for k, v in data.x_dict.items()}
-        x_dict = model(x_dict, data.edge_index_dict)
+        x_dict = {k: v for k, v in data.x_dict.items()}
+        edge_index_dict = {
+            k: v for k, v in data.edge_index_dict.items()
+        }
 
-        # Predict on training edges only
-        train_preds = model.predict_player_creative_edges(
-            x_dict, edge_index[:, train_idx]
+        y_pred_all = model.decode(
+            model(x_dict, edge_index_dict)["player"],
+            model(x_dict, edge_index_dict)["creative"],
+            edge_index,
+            edge_attr,
         )
-        train_loss = loss_fn(train_preds, y[train_idx])
-        train_loss.backward()
+        # The above double model(...) is a bit wasteful; to be clearer we do:
+        # out_dict = model(x_dict, edge_index_dict)
+        # y_pred_all = model.decode(out_dict["player"], out_dict["creative"], edge_index, edge_attr)
+
+        loss = loss_fn(y_pred_all[train_idx_t], y[train_idx_t])
+        loss.backward()
         optimizer.step()
 
         # Validation
         model.eval()
         with torch.no_grad():
-            x_dict_val = model(
-                {k: v.to(device) for k, v in data.x_dict.items()},
-                data.edge_index_dict,
-            )
-            val_preds = model.predict_player_creative_edges(
-                x_dict_val, edge_index[:, val_idx]
-            )
-            val_loss = loss_fn(val_preds, y[val_idx])
+            y_pred_val = y_pred_all[val_idx_t].detach().cpu().numpy()
+            y_val = y[val_idx_t].detach().cpu().numpy()
+            val_mse = mean_squared_error(y_val, y_pred_val)
+            val_rmse = float(np.sqrt(val_mse))
+            val_r2 = float(r2_score(y_val, y_pred_val))
 
+        if val_rmse < best_val_rmse:
+            best_val_rmse = val_rmse
+            best_state = {
+                "model_state": model.state_dict(),
+                "val_rmse": val_rmse,
+                "val_r2": val_r2,
+            }
+
+        # Print every few epochs for extra verbosity
+        if epoch % 5 == 0 or epoch == 1:
+            print(
+                f"[GNN] epoch={epoch:03d} "
+                f"train_loss={loss.item():.4f} "
+                f"val_rmse={val_rmse:.4f} "
+                f"val_r2={val_r2:.4f}"
+            )
+
+    return best_state
+
+
+def main():
+    print("[GNN] ==== Start train_gnn.main() ====")
+
+    print("[GNN] Loading data from BigQuery...")
+    player_df, creative_df, edge_df = load_player_creative_edge_frames()
+    print(
+        f"[GNN] Players: {len(player_df)}, "
+        f"Creatives: {len(creative_df)}, "
+        f"Edges: {len(edge_df)}"
+    )
+
+    print("[GNN] Building heterogeneous graph...")
+    data, metadata = build_hetero_graph(player_df, creative_df, edge_df)
+    print("[GNN] Graph built.")
+    print(
+        f"[GNN] Player nodes: {data['player'].x.shape[0]}, "
+        f"Creative nodes: {data['creative'].x.shape[0]}"
+    )
+
+    best_overall = None
+    best_hparams = None
+
+    # Hyperparameter sweep with tqdm over configs
+    for hp in tqdm(GNN_HPARAM_GRID, desc="GNN hyperparam configs"):
+        print(f"[GNN] === Training with hparams: {hp} ===")
+        state = _train_single(
+            data,
+            metadata,
+            hidden_dim=hp["hidden_dim"],
+            num_layers=hp["num_layers"],
+            lr=hp["lr"],
+            weight_decay=hp["weight_decay"],
+            max_epochs=20,  # shorter for Mac; adjust if you want
+        )
         print(
-            f"[GNN] Epoch {epoch + 1}/{GNN_CONFIG['epochs']} "
-            f"- train_loss={train_loss.item():.4f} "
-            f"- val_loss={val_loss.item():.4f}"
+            f"[GNN] Finished config {hp}, "
+            f"val_rmse={state['val_rmse']:.4f}, "
+            f"val_r2={state['val_r2']:.4f}"
         )
 
-    # Save checkpoint
-    ckpt = {
-        "model_state_dict": model.state_dict(),
-        "in_channels_dict": in_channels_dict,
-        "gnn_config": GNN_CONFIG,
-        "metadata": metadata,
-    }
-    model_path = os.path.join(model_dir, MODEL_FILE_NAME)
-    torch.save(ckpt, model_path)
-    print(f"[GNN] Saved model checkpoint to {model_path}")
+        if best_overall is None or state["val_rmse"] < best_overall["val_rmse"]:
+            best_overall = state
+            best_hparams = hp
 
-    return model_path
+    print("[GNN] === Hyperparam search done ===")
+    print("[GNN] Best GNN hyperparams:", best_hparams)
+    print("[GNN] Best val RMSE:", best_overall["val_rmse"])
+    print("[GNN] Best val R2:", best_overall["val_r2"])
+
+    # Save model + metadata
+    model_path = os.path.join(MODEL_DIR_GNN, "ads_gnn.pt")
+    meta_path = os.path.join(MODEL_DIR_GNN, "metadata.pkl")
+    hparam_path = os.path.join(MODEL_DIR_GNN, "hparams.json")
+
+    # Rebuild model with best hparams for saving
+    device = "cpu"
+    data = data.to(device)
+    in_channels_dict = {
+        "player": data["player"].x.shape[1],
+        "creative": data["creative"].x.shape[1],
+    }
+    edge_feat_dim = data["player", "viewed", "creative"].edge_attr.shape[1]
+    model = GNNRecommender(
+        in_channels_dict=in_channels_dict,
+        edge_feat_dim=edge_feat_dim,
+        hidden_dim=best_hparams["hidden_dim"],
+        num_layers=best_hparams["num_layers"],
+    )
+    model.load_state_dict(best_overall["model_state"])
+    torch.save(model.state_dict(), model_path)
+    print(f"[GNN] Saved GNN weights to {model_path}")
+
+    with open(meta_path, "wb") as f:
+        pickle.dump(metadata, f)
+    print(f"[GNN] Saved metadata to {meta_path}")
+
+    with open(hparam_path, "w") as f:
+        json.dump(best_hparams, f, indent=2)
+    print(f"[GNN] Saved hparams to {hparam_path}")
+
+    # OPTIONAL: upload to GCS (commented out)
+    # from google.cloud import storage
+    # client = storage.Client()
+    # bucket = client.bucket("your-bucket-name")
+    # blob = bucket.blob("models/ads_gnn.pt")
+    # blob.upload_from_filename(model_path)
+    # print("[GNN] Uploaded GNN model to gs://your-bucket-name/models/ads_gnn.pt")
+
+    print("[GNN] ==== End train_gnn.main() ====")
 
 
 if __name__ == "__main__":
-    train_and_save_model()
-
+    main()

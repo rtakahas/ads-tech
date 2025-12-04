@@ -7,4 +7,5 @@ numpy
 scikit-learn
 google-cloud-bigquery
 pyyaml
+tqdm
 
